@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@mochify/mochify": "^2.0.0",
-    "yargs": "^18.2.0"
+    "yargs": "^18.2.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
