@@ -52,7 +52,7 @@
     "@mochify/driver-jsdom": "^2.0.0",
     "@mochify/driver-playwright": "^2.0.0",
     "@mochify/driver-puppeteer": "^2.0.0",
-    "@mochify/driver-webdriver": "^2.0.0",
+    "@mochify/driver-webdriver": "^3.0.0",
     "@sinonjs/referee-sinon": "^12.0.1",
     "@studio/changes": "^3.0.0",
     "@studio/eslint-config": "^9.0.1",
