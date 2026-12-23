@@ -45,7 +45,7 @@
     "ignore": "node_modules/**"
   },
   "dependencies": {
-    "@mochify/mochify": "^2.0.0",
+    "@mochify/mochify": "^2.0.1",
     "yargs": "^18.2.1"
   },
   "devDependencies": {
