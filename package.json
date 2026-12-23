@@ -52,7 +52,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@mochify/driver-jsdom": "^2.0.1",
-    "@mochify/driver-playwright": "^2.0.0",
+    "@mochify/driver-playwright": "^2.0.1",
     "@mochify/driver-puppeteer": "^2.0.0",
     "@mochify/driver-webdriver": "^3.0.1",
     "@sinonjs/referee-sinon": "^12.0.1",
