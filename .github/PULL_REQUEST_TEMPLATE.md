@@ -18,4 +18,4 @@
 - [ ] `npm run lint`, `npm run prettier:check`, `npx tsc` and `npm run coverage:check` pass locally
 - [ ] No unrelated changes
 
-<!-- The WebDriver tests need a Selenium server. CI runs the selenium/standalone-firefox Docker image; see the "Start Selenium Server" step in .github/workflows/build.yml. -->
+<!-- The WebDriver tests need a Selenium server. CI runs the selenium/standalone-firefox Docker image; see the "Start Selenium Server" step in .github/workflows/test.yml. -->

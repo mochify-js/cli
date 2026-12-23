@@ -1,27 +1,52 @@
 version: 2
 updates:
-  # Dependency updates weekly
+  # Every Friday: runtime dependencies
+  # and the @mochify drivers, which are dev dependencies
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
-      day: "wednesday"
-      time: "03:00"  # UTC
+      day: "friday"
+    allow:
+      - dependency-type: "production"
+      - dependency-name: "@mochify/*"
+    cooldown:
+      default-days: 3
+      exclude: ["@mochify/*"]
+    versioning-strategy: "increase"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "fix"
+      prefix-development: "chore"
+      include: "scope"
+
+  # Monthly: dev dependencies
+  # except the @mochify drivers
+  - package-ecosystem: "npm"
+    directory: "/"
+    # Dependabot needs this line to accept a second npm entry for the same directory.
+    target-branch: "main"
+    schedule:
+      interval: "monthly"
+    allow:
+      - dependency-type: "development"
+    ignore:
+      - dependency-name: "@mochify/*"
+    groups:
+      dev-dependencies:
+        update-types: ["minor", "patch"]
     versioning-strategy: "increase"
     open-pull-requests-limit: 10
     commit-message:
       prefix: "chore"
       include: "scope"
 
-  # GitHub Actions updates monthly
+  # Monthly: GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
-      day: "wednesday"
-      time: "04:00"
     open-pull-requests-limit: 10
-
     commit-message:
       prefix: "chore"
       include: "scope"

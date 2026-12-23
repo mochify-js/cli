@@ -1,0 +1,60 @@
+name: Test
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    strategy:
+      matrix:
+        node-version: ['22.x', '24.x', '26.x']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          check-latest: true
+          cache: 'npm'
+      - name: Install
+        run: npm ci
+      - name: Lint
+        if: matrix.node-version == '26.x'
+        run: npm run lint
+      - name: Types
+        if: matrix.node-version == '26.x'
+        run: npx tsc
+      - name: Build
+        if: matrix.node-version == '26.x'
+        run: npm run build
+      - name: Prettier
+        if: matrix.node-version == '26.x'
+        run: npm run prettier:check
+      - name: Test
+        if: matrix.node-version != '26.x' #coverage-check for 26.x already runs test:all
+        run: npm test
+      # N.B.: The selenium server cannot run as a GitHub Actions "service" as
+      # the tests need to mount local data into the container.
+      - name: Start Selenium Server
+        run: |
+          docker run -d -p 4444:4444 \
+            --shm-size="2g" \
+            --name selenium_server \
+            -v ${PWD}:${PWD} \
+            selenium/standalone-firefox:latest
+      - name: Coverage
+        if: matrix.node-version == '26.x'
+        run: npm run coverage:check
+      - name: Integration
+        if: matrix.node-version != '26.x' #Coverage for 26.x already runs test:all
+        run: npm run test:integration
+      - name: Stop Selenium Server
+        if: always()
+        run: docker stop selenium_server && docker rm selenium_server

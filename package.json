@@ -1,8 +1,12 @@
 {
   "name": "@mochify/cli",
-  "version": "2.0.0",
+  "version": "0.0.0-development",
   "description": "Run mocha tests in headless browsers from the command line",
   "homepage": "https://github.com/mochify-js/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mochify-js/cli.git"
+  },
   "bin": {
     "mochify": "index.js"
   },
@@ -11,6 +15,7 @@
     "lint": "eslint .",
     "test": "echo \"No unit tests yet\"",
     "test:all": "npm run test && npm run test:integration",
+    "pretest:integration": "playwright install",
     "test:integration": "mocha --timeout 15000 -R spec '**/*.integration.js'",
     "build": "tsc --project tsconfig.pack.json",
     "coverage": "c8 --reporter=text --reporter=lcov npm run test:all",
@@ -18,12 +23,9 @@
     "clean": "rimraf --glob '!(node_modules)/**/*.d.ts' '*.d.ts' coverage",
     "prepack": "npm run clean && npm run build",
     "postpack": "npm run clean",
-    "preversion": "npm run lint && npm run prettier:check && tsc && npm run coverage:check",
-    "version": "changes --commits --footer",
-    "postversion": "git push --follow-tags && npm publish",
     "prettier:check": "prettier --check '**/*.{js,json,md}'",
     "prettier:write": "prettier --write '**/*.{js,json,md}'",
-    "prepare": "husky && playwright install"
+    "prepare": "husky"
   },
   "keywords": [
     "mocha",
@@ -54,7 +56,6 @@
     "@mochify/driver-puppeteer": "^2.0.0",
     "@mochify/driver-webdriver": "^3.0.0",
     "@sinonjs/referee-sinon": "^12.0.1",
-    "@studio/changes": "^3.0.0",
     "@studio/eslint-config": "^9.0.1",
     "@studio/related-tests": "^0.2.0",
     "@types/mocha": "^10.0.10",
